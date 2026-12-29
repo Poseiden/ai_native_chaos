@@ -1,7 +1,9 @@
 # FEAT-001 — <Feature name>
 
 > Parent: [Product Overview](../product-overview.md) · [User Persona: <Persona name>](../user-personas.md)
-> Feature 本身不设 `Status`。每个 User Story 的 `Status` 只能是 `Draft for review` 或 `Confirmed`；只有 Human 或授权决策者可以确认。
+> User Journey 与 Prototype 不在本文件中定义；它们的产出保存在设计工具中，并在 [product-overview.md](../product-overview.md) 的 `User Journey & Prototype` 子节只保留 URL 引用。Feature 本身不设 `Status`；只有 User Story 使用 `Status`。
+>
+> 只有在对应的 User Journey 和 Prototype 已获 Human 确认之后，才拆分或确认这里的 User Story。
 
 **Feature goal**: <这项能力要带来的业务结果>
 
@@ -18,6 +20,8 @@
 - **`US-001` — <Story 1 name>**
 
   **Status**: `<Draft for review | Confirmed>`
+
+  **Related User Journey**: [UJ-001](../product-overview.md)
 
   **As a** <Persona name>,<br>
   **I want** <capability or outcome>,<br>
@@ -40,11 +44,11 @@
     - **then**: <可观察、可判断的结果>
     - **Source**: `SRC-001` — <具体位置或记录>
 
-  **Mockup（Prototype）**: `None yet` — <设计角色的原型引用链接或位置；原始材料已有截图或原型时按 `SRC-*` 引用>
-
 - **`US-002` — <Story 2 name>**
 
   **Status**: `<Draft for review | Confirmed>`
+
+  **Related User Journey**: [UJ-001](../product-overview.md)
 
   **As a** <Persona name>,<br>
   **I want** <capability or outcome>,<br>
@@ -62,6 +66,4 @@
     - **then**: <可观察、可判断的结果>
     - **Source**: `SRC-001` — <具体位置或记录>
 
-  **Mockup（Prototype）**: `None yet` — <设计角色的原型引用链接或位置；原始材料已有截图或原型时按 `SRC-*` 引用>
-
-> 本文件只包含一个 Feature。全部 User Story 条目都放在同一个 `## User Story（用户故事）` 下；每条故事内部就地放置 AC 与 Mockup。需要更多故事时复制条目。
+> 本文件只描述一个 Feature 和它的 User Story。需要更多 User Story 时，在该 Feature 的 `## User Story（用户故事）` 下复制条目；不要在此文件复制 User Journey 或 Prototype 正文。

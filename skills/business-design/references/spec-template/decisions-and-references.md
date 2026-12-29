@@ -36,6 +36,8 @@
 
 ## Change Record（变更记录）
 
+> User Journey 和 Prototype 不设 `Status`。它们的阶段确认记录在本文件的 Change Record 中：写明日期、`UJ-*` / `PROTO-*`、确认依据与确认人；确认前不得进入下一阶段。
+
 | Date | Change | Files / IDs affected | Authority and reason |
 |---|---|---|---|
-| <YYYY-MM-DD> | <新增、修订、撤回或替代；初次起草写 Initial draft> | <相对 `spec/` 的文件路径；相关稳定 ID> | <Human 决定、来源或分析说明> |
+| <YYYY-MM-DD> | <新增、修订、确认、撤回或替代；初次起草写 Initial draft> | <相对 `spec/` 的文件路径；相关 `UJ-*` / `PROTO-*` / `US-*` 等 ID> | <Human 决定、来源或分析说明> |
