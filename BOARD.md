@@ -19,11 +19,12 @@
 
 ### 泳道与流转
 
-- 主流程：`Backlog → Ready for dev → In Dev → Ready for test → In Test → In UAT → Released`。
+- 主流程：`Backlog → Ready for dev → In Dev → Ready for test → In Test → Ready for UAT → Released`。
 - `Blocked` 是可从任意活动泳道进入的例外泳道；它不是需要依次经过的阶段。
 - 业务分析在 `spec/` 中完成，`In Analysis` 不是 BOARD 泳道。
 - 每条 US 在当前泳道中只有一个条目，标题使用稳定的 `US-*` ID；泳道位置就是它的当前交付状态，不添加表示交付状态的 `Status` 字段。
-- 不得跳过主流程泳道；返工时可以退回对应的上游泳道，并在 `History` 中记录 `从 → 到`、日期和依据。
+- 不得跳过主流程泳道；在授权范围内的返工可以退回对应的上游泳道，并在 `History` 中记录 `从 → 到`、日期和依据。
+- 角色权限：Developer 可按其 skill 的执行边界推进 `Ready for dev → In Dev` 与 `In Dev → Ready for test`；Reviewer 可自行执行 `Ready for test → In Test`，并在审查通过后执行 `In Test → Ready for UAT`；**`Ready for UAT → Released` 只能由 Human 手工操作，Agent 不得代操作**。其他流转必须有 Human 明确授权。
 - 泳道流转必须留有明确依据。除 `Blocked` 外，不能通过复制条目同时保留在两个泳道中。
 
 ### US 引用格式
@@ -82,7 +83,7 @@
 ## In Test
 
 > - **进入**：测试或验证正在进行。
-> - **离开**：所需测试通过且无阻塞性发现，移入 In UAT。
+> - **离开**：所需测试通过且无阻塞性发现，由 Reviewer 移入 Ready for UAT。
 
 （暂无 US）
 
@@ -93,10 +94,10 @@
 
 （暂无 US）
 
-## In UAT
+## Ready for UAT
 
-> - **进入**：测试通过且无阻塞性发现，已进入用户／业务验收阶段。
-> - **离开**：Human 验收通过并授权发布后，移入 Released。
+> - **进入**：In Test 的测试与审查通过，且由 Reviewer 移入。
+> - **离开**：Human 完成 UAT 验收并授权发布后，手工移入 Released。
 
 （暂无 US）
 
