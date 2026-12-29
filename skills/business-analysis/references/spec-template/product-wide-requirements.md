@@ -1,6 +1,6 @@
 # Product-wide Requirements（跨特性要求）
 
-> 本文件汇总跨 Persona、跨 Feature 的规则与边界。`Document state` 由 [product-overview.md](./product-overview.md) 统一持有，本文件不单独维护状态。
+> 本文件汇总跨 Persona、跨 Feature 的规则与边界，不维护确认状态。业务需求确认状态按各 `features/*.md` 中的 User Story `Status` 字段维护。
 >
 > 这里只定义跨 Feature 的事实；单个 Feature 的内容放各自的 `features/FEAT-*.md`，不要复制到多个文件。
 

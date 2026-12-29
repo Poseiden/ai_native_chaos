@@ -1,16 +1,13 @@
 # Product Overview
 
-> Document state: Draft for review
 > Scope: <本次分析或变更的范围>
 > Decision owner: <有权确认业务需求的人或角色；未知则写 Discovery pending>
 > Last updated: <YYYY-MM-DD>
 > Source baseline: <所依据材料的版本、日期或提交；未知则写 Discovery pending>
 >
-> 本文件是 `spec/` 文档集的入口，也是 `Document state` 的唯一持有者。该状态适用于整套 `spec/`：
-> - `Draft for review`：正在讨论、起草或供 Human 审查；Human 未确认就继续修改，整套保持此状态。
-> - `Confirmed`：Human 或授权决策者对当前整套版本明确确认；它不表示已经实现或验证。
+> 本文件是 `spec/` 文档集的入口和文档地图，不持有确认状态。
 >
-> 其他文件不维护独立状态。对已 `Confirmed` 的文档集做修订时，整个文档集回到 `Draft for review`，待 Human 再次确认后才恢复 `Confirmed`。
+> 只有 User Story 拥有需求确认状态：每个 US 条目的 `Status` 只能是 `Draft for review` 或 `Confirmed`；Feature 不设 `Status`。`Status` 只由 Human 或授权决策者确认，且只表示业务需求已被确认，不表示已经实现或验证。对已 `Confirmed` 的 US 或其 AC 做修订时，该 US 回到 `Draft for review`，待 Human 再次确认。
 >
 > `Source` 只记录来源，不是状态，也不表示 Human 已确认。`Discovery pending` 只表示该字段尚待发现，不是状态；尚无答案的决策或问题统一记录在 [decisions-and-references.md](./decisions-and-references.md)。
 

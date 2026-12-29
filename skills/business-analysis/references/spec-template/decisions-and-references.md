@@ -1,6 +1,6 @@
 # Decisions and References（决策与依据）
 
-> 本文件集中维护开放决策、假设、发现的问题、来源与变更记录。`Document state` 由 [product-overview.md](./product-overview.md) 统一持有，本文件不单独维护状态。
+> 本文件集中维护开放决策、假设、发现的问题、来源与变更记录，不维护确认状态。业务需求确认状态按各 `features/*.md` 中的 User Story `Status` 字段维护。
 >
 > 问题一旦决定，将结论写入对应 Feature / 规则文件，并在 Change Record 中记录，再从下面的开放问题表删除。
 

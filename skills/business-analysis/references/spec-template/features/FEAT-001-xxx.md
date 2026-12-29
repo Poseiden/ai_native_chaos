@@ -1,7 +1,7 @@
 # FEAT-001 — <Feature name>
 
 > Parent: [Product Overview](../product-overview.md) · [User Persona: <Persona name>](../user-personas.md)
-> `Document state` 由 [product-overview.md](../product-overview.md) 统一持有；本文件不单独维护状态。
+> Feature 本身不设 `Status`。每个 User Story 的 `Status` 只能是 `Draft for review` 或 `Confirmed`；只有 Human 或授权决策者可以确认。
 
 **Feature goal**: <这项能力要带来的业务结果>
 
@@ -16,6 +16,8 @@
 ## User Story（用户故事）
 
 - **`US-001` — <Story 1 name>**
+
+  **Status**: `<Draft for review | Confirmed>`
 
   **As a** <Persona name>,<br>
   **I want** <capability or outcome>,<br>
@@ -41,6 +43,8 @@
   **Mockup（Prototype）**: `None yet` — <设计角色的原型引用链接或位置；原始材料已有截图或原型时按 `SRC-*` 引用>
 
 - **`US-002` — <Story 2 name>**
+
+  **Status**: `<Draft for review | Confirmed>`
 
   **As a** <Persona name>,<br>
   **I want** <capability or outcome>,<br>

@@ -44,16 +44,18 @@ whenToUse: >-
 
 引用要能落到具体位置（文件与章节、链接、访谈或数据集及其日期）。不凭记忆引述未读过的材料，不从技术现状反推业务应当如此，不复制敏感信息。
 
-整套 SPEC 文档集共用两个文档级状态，由 `product-overview.md` 的 `Document state` 唯一持有：
+只有 User Story 拥有需求确认状态，写在对应 US 条目内的 `Status` 字段；Feature 不设 `Status`，Product Overview、Persona 和其他汇总文档也不设全局确认状态。
 
-| 文档状态 | 含义 |
+| US 状态 | 含义 |
 |---|---|
 | `Draft for review` | 正在讨论、起草或供 Human 审查；尚未被确认。 |
-| `Confirmed` | Human 或授权决策者对当前版本明确确认。 |
+| `Confirmed` | Human 或授权决策者对当前 US 条目明确确认。 |
 
-初始起草保持 `Draft for review`。如果 Human 不确认，就继续讨论并修改草稿，不产生新的状态；只有 Human 或授权决策者明确接受当前整套版本后，才能把 `Document state` 写为 `Confirmed`。该状态只表示业务需求已被确认，不表示已经实现或验证，且不得由 Agent 自行升级。
+新起草的每个 US 默认 `Draft for review`。如果 Human 不确认，就继续讨论并修改该 US，不产生其他状态；只有 Human 或授权决策者明确接受该 US 后，才把该 US 的 `Status` 改为 `Confirmed`。`Status: Confirmed` 覆盖该 US 条目的完整内容（Actor、User Story、Acceptance Criteria、前置条件与来源），不表示已经实现或验证；AC 不单独设状态。
 
-不要给单条需求、规则、AC、假设或单个文件另设生命周期状态。来源写入 `Source`；尚未确定的事项写入 `decisions-and-references.md` 的 `Open Product Decisions`，未采纳的建议留在讨论或草稿文字中。`Discovery pending` 只用于标记仍待发现的字段，不是状态。
+不要给 Feature、AC、规则、假设或文件另设状态。来源写入 `Source`；尚未确定的事项写入 `decisions-and-references.md` 的 `Open Product Decisions`，未采纳的建议留在讨论或草稿文字中。`Discovery pending` 只用于标记仍待发现的字段，不是状态。
+
+BOARD 只允许引用 `Status: Confirmed` 的 US；`Draft for review` 或缺少 `Status` 的 US 不得进入 BOARD。
 
 ## 3. 工作步骤
 
@@ -85,19 +87,19 @@ whenToUse: >-
 
 先读取本 skill 的 `references/spec-template/README.md` 及该目录下的模板文件，按其中的结构与字段产出。
 
-- 新起草的整套文档集状态为 `Draft for review`；状态只写在入口 `product-overview.md`。未获 Human 确认时继续讨论并修改草稿，`Document state` 仍保持 `Draft for review`；只有 Human 或授权决策者明确确认当前整套版本后，才改为 `Confirmed`。不要自行把草稿标为已确认。
-- 每项需求在 `Source` 中记下来源。直接来自权威业务输入的内容、分析者的建议和尚未确定的内容都仍是当前草稿的内容；分析建议和未知事项用普通文字或 `Open Product Decisions` 的开放问题表达，不另设逐条状态。
+- 新起草的每个 User Story 条目默认 `Status: Draft for review`。未获 Human 确认时继续讨论并修改该 US；只有 Human 或授权决策者明确确认该 US 后，才把该 US 的 `Status` 改为 `Confirmed`，不得自行升级。
+- 每项需求在 `Source` 中记下来源。分析建议和尚未确定的内容留在草稿或 `Open Product Decisions`；确认状态只由各 US 的 `Status` 表达。
 - 引用使用稳定 ID：`SRC-*`、`ACT-*`、`FEAT-*`、`US-*`、`AC-US<story>-*`、`BR-*`、`DS-*`、`EX-*`、`NG-*`、`MET-*`、`CON-*`、`AS-*`、`OD-*`、`DQ-*`。ID 一旦发出就不复用于另一项内容。
-- 按模板目录保留文档树：`product-overview.md` 是入口与文档地图，`user-personas.md` 汇总 Persona 与 Feature 链接；每个 Feature 单独一个 `features/FEAT-<编号>-<feature-name>.md`，其中放该 Feature 的全部 User Story 条目。每个故事条目内部就地包含 As / I want / So that、AC 与 `Mockup（Prototype）`，不把 AC 或 Mockup 提升为同级标题。跨特性的规则与边界放 `product-wide-requirements.md`，开放决策、假设、来源与 Change Record 放 `decisions-and-references.md`，不复制到无关的故事中。
+- 按模板目录保留文档树：`product-overview.md` 是入口与文档地图，`user-personas.md` 汇总 Persona 与 Feature 链接；每个 Feature 单独一个 `features/FEAT-<编号>-<feature-name>.md`，其中放该 Feature 的全部 User Story 条目。每个故事条目内部就地包含 `Status`、As / I want / So that、AC 与 `Mockup（Prototype）`，不把 AC 或 Mockup 提升为同级标题。跨特性的规则与边界放 `product-wide-requirements.md`，开放决策、假设、来源与 Change Record 放 `decisions-and-references.md`，不复制到无关的故事中。
 - 模板目录的 `README.md` 只说明结构与命名规则，不复制进目标文档集。
 - `Mockup` 是后续设计角色的引用位置，不是 Business Analysis 的原型产出，也不表示设计已获批准；没有引用时写 `None yet`。
-- 修订前先核对影响面，只改授权范围，并同步修正受影响的文件链接。对已 `Confirmed` 的整套版本做修订时，保留未涉及文本的原意，但整套文档集回到 `Draft for review`，待 Human 再次确认后才恢复 `Confirmed`；不要给单个文件或单条内容单独切换状态。把受影响文件、ID 与原因记入 `decisions-and-references.md` 的 Change Record。
+- 修订前先核对影响面，只改授权范围，并同步修正受影响的文件链接。对已 `Confirmed` 的 US（含其 AC）做修订时，把该 US 的 `Status` 改回 `Draft for review`，待 Human 再次确认后才恢复 `Confirmed`；若变更影响其他 US，记录影响并重新确认受影响项。不要给 Feature、AC 或文件单独设状态。把受影响文件、ID 与原因记入 `decisions-and-references.md` 的 Change Record。
 - 不重复粘贴其他文档的长文；引用来源，保留必要原文片段。不要把对话过程、实现计划或架构推理放进 SPEC 文档集。
 
 ### 3.5 交付前自检
 
 - 所有业务事实、需求和验收条件都有可定位的来源；未有依据的分析建议和未知项没有被写成确定事实；
-- 文档集状态真实：只有 Human 或授权决策者明确确认的当前整套版本才是 `Confirmed`；否则保持 `Draft for review`，`product-overview.md` 是唯一状态持有者，没有逐文件或逐条生命周期标记；
+- US 状态真实：每条 US 都有 `Status`，且只有 Human 或授权决策者明确确认的 US 才是 `Confirmed`；其余保持 `Draft for review`。Feature 不设 `Status`，没有文档级确认状态或逐文件状态；
 - 每个 Feature 都有且只有一个独立文件 `features/FEAT-<编号>-<feature-name>.md`，并在一个主要 Persona 下定义；每个 User Story 条目都能对应到 Actor，每条 Acceptance Criterion 与 Mockup 都归在所属故事条目内，没有脱离树形层级；
 - 入口文档地图、Persona 的 Feature 链接、Feature 与 Persona 的互链均指向存在的文件，相对路径正确；
 - 问题、受影响角色、期望结果、范围与业务规则之间说得通；范围外与待决定没有被混为一谈；
@@ -106,13 +108,13 @@ whenToUse: >-
 - 没有伪装成业务要求的架构、界面、实现、测试或排期内容；
 - 修改仅限授权文件与范围，所有稳定 ID 唯一且未被复用。
 
-汇报完成情况前，逐项点数实际写入的制品：`FEAT`、`US` / `AC`、`BR`、`DS`、`EX`、`NG`、`MET`、`CON`、`AS`、`OD` / `DQ`。适用的制品为空就明确写 `None` 并列出缺口；不得用 prose 代替制品覆盖情况。含未决事项的草稿可以是“可供审查的完整草稿”，但只有在 Human 或授权决策者明确接受后，才可把 `Document state` 改为 `Confirmed`。
+汇报完成情况前，逐项点数实际写入的制品：`FEAT`、`US` / `AC`、`BR`、`DS`、`EX`、`NG`、`MET`、`CON`、`AS`、`OD` / `DQ`。适用的制品为空就明确写 `None` 并列出缺口；不得用 prose 代替制品覆盖情况。含未决事项的 US 草稿可以是“可供审查的完整草稿”，但只有在 Human 或授权决策者明确接受该 US 后，才可把该 US 的 `Status` 改为 `Confirmed`。
 
 ## 4. 何时停下来问
 
-若事实缺口会使需求失去依据，或目标、范围、权威来源、风险承担与决策权发生冲突，不得自行补全或裁决。将相关问题记录为 `OD-*` / `DQ-*`，与 Human 继续讨论；此时整套 SPEC 保持 `Draft for review`，无需另设“阻塞”或“等待决策”状态。
+若事实缺口会使需求失去依据，或目标、范围、权威来源、风险承担与决策权发生冲突，不得自行补全或裁决。将相关问题记录为 `OD-*` / `DQ-*`，与 Human 继续讨论；此时相关 User Story 的 `Status` 保持 `Draft for review`，尚未形成 US 的内容留在开放问题中，无需另设“阻塞”或“等待决策”状态。
 
-若只是有多个合理选项，给出选项及建议；未接受的部分留在草稿讨论或开放问题中，在可安全推进处继续。问题未获明确回答前，不把文档标为 `Confirmed`，不把建议写成已批准事实。
+若只是有多个合理选项，给出选项及建议；未接受的部分留在草稿讨论或开放问题中，在可安全推进处继续。问题未获明确回答前，不把 US 标为 `Confirmed`，不把建议写成已批准事实。
 
 问题应成组提出：引用 `OD-*` / `DQ-*`，说明它影响哪条需求、为什么必须由 Human 决定、可选方向与你的建议。
 
@@ -120,7 +122,7 @@ whenToUse: >-
 
 ```
 ## Business Analysis Report
-Document state: <Draft for review | Confirmed>
+US Status Ledger: Confirmed=<US IDs / None>; Draft for review=<US IDs / None>
 SPEC ROOT: <路径；created / updated / unchanged>
 Artifact Ledger: FEAT=<IDs>; US/AC=<IDs>; BR=<IDs>; DS=<IDs>; EX=<IDs>; NG=<IDs>; MET=<IDs>; CON=<IDs>; AS=<IDs>; OD/DQ=<IDs>; 无则 None
 Evidence: <SRC-IDs；重要冲突与限制>
@@ -128,4 +130,4 @@ Open: <未解决事项；如无写 None>
 Changed: <文件与章节>
 ```
 
-`Document state` 是报告中唯一的状态字段，以 `product-overview.md` 为准。尚未获得 Human 确认时写 `Draft for review`，并在 `Open` 中列出仍在讨论的 `OD-*` / `DQ-*`；只有 Human 或授权决策者明确确认当前整套版本后，才写 `Confirmed`。
+`US Status Ledger` 汇总每条 User Story 的 `Status`；不存在文档级确认状态。尚未获得 Human 确认的 US 写 `Draft for review`，并在 `Open` 中列出仍在讨论的 `OD-*` / `DQ-*`；只有 Human 或授权决策者明确确认该 US 后，才写 `Confirmed`。

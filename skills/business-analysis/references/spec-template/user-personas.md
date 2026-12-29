@@ -1,6 +1,6 @@
 # User Personas（用户画像）
 
-> 本文件汇总本 SPEC 文档集中的用户画像与对应 Feature 链接。`Document state` 由 [product-overview.md](./product-overview.md) 统一持有，本文件不单独维护状态。
+> 本文件汇总本 SPEC 文档集中的用户画像与对应 Feature 链接，不维护确认状态。业务需求确认状态按各 `features/*.md` 中的 User Story `Status` 字段维护。
 
 ## User Persona（用户画像）：<Persona name>
 
